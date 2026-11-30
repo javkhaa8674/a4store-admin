@@ -95,6 +95,27 @@ const ReactAdvancedMaterialTable = () => {
             size: 100,
           },
           {
+            accessorKey: "Calc",
+            enableClickToCopy: true,
+            filterVariant: "autocomplete",
+            header: "Бодолт",
+            size: 100,
+          },
+          {
+            accessorKey: "BonusCalc",
+            enableClickToCopy: true,
+            filterVariant: "autocomplete",
+            header: "Бонус",
+            size: 100,
+          },
+          {
+            accessorKey: "Count",
+            enableClickToCopy: true,
+            filterVariant: "autocomplete",
+            header: "Дүн",
+            size: 100,
+          },
+          {
             accessorFn: (row) => new Date(row.TimeStamps),
             id: "TimeStamps",
             header: "Үүсгэсэн огноо",
@@ -175,6 +196,11 @@ const ReactAdvancedMaterialTable = () => {
       columnPinning: {
         left: ["mrt-row-expand", "mrt-row-select"],
         right: ["mrt-row-actions"],
+      },
+      columnVisibility: {
+        Calc: false,
+        Count: false,
+        BonusCalc: false,
       },
     },
     paginationDisplayMode: "pages",
