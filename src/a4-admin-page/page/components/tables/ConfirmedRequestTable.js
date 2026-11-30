@@ -1,12 +1,18 @@
 /* eslint-disable react/jsx-pascal-case */
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 //MRT Imports
 import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
 import {
   Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Grid,
   lighten,
   ListItemIcon,
@@ -35,6 +41,10 @@ import { db } from "refrence/realConfig";
 import MUIStepper from "../../components/MUIStepper";
 
 const ReactAdvancedMaterialTable = () => {
+  // ★ Edit modal state
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editRowData, setEditRowData] = useState(null);
+
   const columns = useMemo(
     () => [
       {
@@ -180,6 +190,29 @@ const ReactAdvancedMaterialTable = () => {
     }
   };
 
+  // ★ EDIT modal action
+  const openEditModal = (row) => {
+    // Clone the original data so we don't mutate the table data directly
+    setEditRowData(JSON.parse(JSON.stringify(row.original)));
+    setEditModalOpen(true);
+  };
+
+  const handleEditModalClose = () => {
+    setEditModalOpen(false);
+    setEditRowData(null);
+  };
+
+  const handleEditFieldChange = (key, value) => {
+    setEditRowData((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleEditModalSave = async () => {
+    if (!editRowData) return;
+    await updateUser(editRowData);
+    setEditModalOpen(false);
+    setEditRowData(null);
+  };
+
   const table = useMaterialReactTable({
     columns,
     data: fetchedResults, //data must be memoized or stable (useState, useMemo, defined outside of this component, etc.)
@@ -248,8 +281,21 @@ const ReactAdvancedMaterialTable = () => {
         </>
       );
     },
-    // ★ Хүсэлт устгах товч
+    // ★ Хүсэлт засах, устгах товч
     renderRowActionMenuItems: ({ row, closeMenu }) => [
+      <MenuItem
+        key="edit"
+        onClick={() => {
+          openEditModal(row);
+          closeMenu();
+        }}
+        sx={{ m: 0 }}
+      >
+        <ListItemIcon>
+          <EditIcon />
+        </ListItemIcon>
+        Засварлах
+      </MenuItem>,
       <MenuItem
         key="delete"
         onClick={() => {
@@ -385,7 +431,71 @@ const ReactAdvancedMaterialTable = () => {
     });
   }
 
-  return <MaterialReactTable table={table} />;
+  // ★ Render edit modal with editable fields
+  const renderEditModal = () => {
+    if (!editRowData) return null;
+
+    // Fields we want to allow editing – adjust based on your data structure
+    const editableFields = [
+      { key: "Status", label: "Төлөв" },
+      { key: "ApprovalType", label: "Хүсэлтийн төрөл" },
+      { key: "ID", label: "ID" },
+      { key: "Name", label: "Нэр" },
+      { key: "Calc", label: "Бодолт" },
+      { key: "BonusCalc", label: "Бонус" },
+      { key: "Count", label: "Дүн" },
+      { key: "Requester_ID", label: "Үүсгэсэн ажилтан" },
+    ];
+
+    return (
+      <Dialog
+        open={editModalOpen}
+        onClose={handleEditModalClose}
+        maxWidth="sm"
+        fullWidth
+      >
+        <DialogTitle>Мэдээлэл засварлах</DialogTitle>
+        <DialogContent>
+          <Grid container spacing={2} sx={{ mt: 1 }}>
+            {editableFields.map((field) => (
+              <Grid size={{ xs: 12, sm: 6 }} key={field.key}>
+                <TextField
+                  fullWidth
+                  label={field.label}
+                  value={editRowData[field.key] ?? ""}
+                  onChange={(e) =>
+                    handleEditFieldChange(field.key, e.target.value)
+                  }
+                  variant="outlined"
+                  size="small"
+                />
+              </Grid>
+            ))}
+          </Grid>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleEditModalClose} color="inherit">
+            Болих
+          </Button>
+          <Button
+            onClick={handleEditModalSave}
+            variant="contained"
+            color="primary"
+            disabled={isUpdatingUser}
+          >
+            {isUpdatingUser ? "Хадгалж байна..." : "Хадгалах"}
+          </Button>
+        </DialogActions>
+      </Dialog>
+    );
+  };
+
+  return (
+    <>
+      <MaterialReactTable table={table} />
+      {renderEditModal()}
+    </>
+  );
 };
 
 const queryClient = new QueryClient();
