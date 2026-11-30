@@ -233,6 +233,9 @@ const ReactAdvancedMaterialTable = () => {
   const handleCommentRequest = (row) => {
     const current = getCurrentApproverPrefix(row.original);
     if (current) {
+      setCount(row.original[`${current.prefix}Count`] || "");
+      setCalc(row.original[`${current.prefix}Calc`] || "");
+      setBonusCalc(row.original[`${current.prefix}BonusCalc`] || "");
       setComment(row.original[`${current.prefix}Comment`] || "");
     } else {
       setComment("");
