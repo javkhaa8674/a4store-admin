@@ -237,6 +237,10 @@ const ReactAdvancedMaterialTable = () => {
     } else {
       setComment("");
     }
+    // Нэмэлт: буцаалтын талбаруудыг цэвэрлэх
+    setCalc("");
+    setBonusCalc("");
+    setCount("");
   };
 
   const getReturnWorker = (obj) => {
@@ -330,10 +334,10 @@ const ReactAdvancedMaterialTable = () => {
           ConfirmedTimeStamps: date.getTime(),
           Name: data.Name,
           ID: data.ID,
-          Count: data.Extra[0].count,
           Description: comment,
-          Calc: data.Calc,
-          BonusCalc: data.BonusCalc,
+          Count: count === "" ? 0 : Number(count),
+          Calc: calc === "" ? 0 : Number(calc),
+          BonusCalc: bonusCalc === "" ? 0 : Number(bonusCalc),
         };
         await addPost("cancelContract/", addData);
       }
