@@ -197,11 +197,6 @@ const ReactAdvancedMaterialTable = () => {
         left: ["mrt-row-expand", "mrt-row-select"],
         right: ["mrt-row-actions"],
       },
-      columnVisibility: {
-        Calc: false,
-        Count: false,
-        BonusCalc: false,
-      },
     },
     paginationDisplayMode: "pages",
     positionToolbarAlertBanner: "bottom",
