@@ -443,7 +443,7 @@ const ReactAdvancedMaterialTable = () => {
       { key: "Name", label: "Нэр" },
       { key: "Calc", label: "Бодолт" },
       { key: "BonusCalc", label: "Бонус" },
-      { key: "Count", label: "Дүн" },
+      { key: "count", label: "Дүн" },
       { key: "Requester_ID", label: "Үүсгэсэн ажилтан" },
     ];
 

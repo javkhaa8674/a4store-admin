@@ -290,7 +290,7 @@ const ReactAdvancedMaterialTable = () => {
         if (["E-баримт олголт"].includes(data.ApprovalType)) {
           addData = {
             Requester_TimeStamps: data.Requester_TimeStamps,
-            Count: data.Extra[0].ebarimt,
+            count: data.Extra[0].ebarimt,
             TimeStamps: date.getTime(),
             ID: data.ID,
             Name: data.Name,
@@ -300,7 +300,7 @@ const ReactAdvancedMaterialTable = () => {
         } else {
           addData = {
             Requester_TimeStamps: data.Requester_TimeStamps,
-            Count: data.Extra[0].productNumber,
+            count: data.Extra[0].productNumber,
             TimeStamps: date.getTime(),
             ID: data.ID,
             Name: data.Name,
@@ -807,7 +807,7 @@ const ReactAdvancedMaterialTable = () => {
                                     display="block"
                                     fontWeight="bold"
                                   >
-                                    {numberWithCommas(transaction.Count)}₮{" "}
+                                    {numberWithCommas(transaction.count)}₮{" "}
                                   </Typography>
                                 </Typography>
                               </ListItem>
@@ -881,7 +881,7 @@ const ReactAdvancedMaterialTable = () => {
                                     display="block"
                                     fontWeight="bold"
                                   >
-                                    {numberWithCommas(transaction.Count)}
+                                    {numberWithCommas(transaction.count)}
                                     ширхэг{" "}
                                   </Typography>
                                 </Typography>
