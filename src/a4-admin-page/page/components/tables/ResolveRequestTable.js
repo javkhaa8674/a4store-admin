@@ -338,7 +338,7 @@ const ReactAdvancedMaterialTable = () => {
           Name: data.Name,
           ID: data.ID,
           Description: comment,
-          Count: count === "" ? 0 : Number(count),
+          count: count === "" ? 0 : Number(count),
           Calc: calc === "" ? 0 : Number(calc),
           BonusCalc: bonusCalc === "" ? 0 : Number(bonusCalc),
         };

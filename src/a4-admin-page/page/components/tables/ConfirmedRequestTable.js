@@ -119,7 +119,7 @@ const ReactAdvancedMaterialTable = () => {
             size: 100,
           },
           {
-            accessorKey: "Count",
+            accessorKey: "count",
             enableClickToCopy: true,
             filterVariant: "autocomplete",
             header: "Дүн",
