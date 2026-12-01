@@ -239,7 +239,7 @@ const ReactAdvancedMaterialTable = () => {
     },
     muiPaginationProps: {
       color: "secondary",
-      rowsPerPageOptions: [10, 20, 30],
+      rowsPerPageOptions: [10, 20, 30, 50, 100],
       shape: "rounded",
       variant: "outlined",
     },
